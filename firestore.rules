@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid))
+        && get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // New accounts can only start as learners; only an admin can change a role.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == "learner"
+        && request.resource.data.keys().hasOnly(["displayName", "role", "language", "createdAt"])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80;
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.keys().hasOnly(["displayName", "role", "language", "createdAt"]));
+      allow delete: if false;
+    }
+
+    // Private profile: only the owner and admins can read it. No phone number or ID documents.
+    match /user_profiles/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["city", "education", "updatedAt"])
+        && request.resource.data.city is string && request.resource.data.city.size() <= 60
+        && request.resource.data.education in ["matric", "inter", "bachelor", "master", "other", ""];
+    }
+
+    match /courses/{id} {
+      allow read: if resource.data.status == "published" || isAdmin()
+        || (signedIn() && resource.data.instructorId == request.auth.uid);
+      allow create, update: if isAdmin()
+        || (signedIn() && request.resource.data.instructorId == request.auth.uid
+            && request.resource.data.status in ["draft", "review"]);
+      allow delete: if isAdmin();
+    }
+
+    match /enrollments/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + "_" + request.resource.data.courseId
+        && request.resource.data.progress == 0;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.courseId == resource.data.courseId
+        && request.resource.data.progress >= 0 && request.resource.data.progress <= 100;
+      allow delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

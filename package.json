@@ -1,0 +1,17 @@
+{
+  "name": "empowerhub",
+  "version": "1.0.0",
+  "description": "EmpowerHub web platform with Node.js/Express AI Career Advisor backend supporting Google Gemini and OpenAI",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/chat.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073a41">
+<title>Opportunities – EmpowerHub</title>
+<meta name="description" content="Browse opportunities and save the ones you like.">
+<meta property="og:title" content="Opportunities – EmpowerHub">
+<meta property="og:description" content="Browse opportunities and save the ones you like.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+<meta property="og:image" content="https://habibaliyan45-cyber.github.io/empowerhub_Muhammad-Aliyan/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="hbar" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.svg" alt="" width="30" height="30"><span>Empower<b>Hub</b></span></a>
+    <nav data-i18n-aria="nav_main">
+      <a href="help.html" data-i18n="n_help"></a>
+      <a href="career.html" data-i18n="n_career"></a>
+      <a href="cv.html" data-i18n="n_cv"></a>
+      <a href="money.html" data-i18n="n_money"></a>
+      <a href="opportunities.html" data-i18n="n_opp"></a>
+      <a href="roadmap.html" data-i18n="n_learn"></a>
+      <a href="pakistan.html" data-i18n="n_pk"></a>
+      <a href="impact.html" data-i18n="n_impact"></a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="chip" id="lang" data-i18n-aria="nav_lang"></button>
+      <button type="button" class="chip" id="theme" data-i18n-aria="theme"></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <h1 class="vh" data-i18n="n_opp"></h1>
+  <div class="pagebar"><div class="wrap"><a class="back" href="index.html" data-i18n="back_home"></a></div></div>
+  <section id="opps">
+    <div class="wrap">
+      <div class="sec-head has-photo" style="--photo:url(images/photo-cv.jpg);--pos:50% 20%">
+        <div><img class="pg-ic" src="images/icon-opps.svg" alt="" width="60" height="60">
+          <span class="sec-eyebrow" data-i18n="th_opps"></span>
+          <h2 data-i18n="op_t"></h2>
+          <p class="sub" data-i18n="op_s"></p>
+        </div>
+      </div>
+      <div class="quick-chips" id="o_qchips"></div>
+      <form class="ofl" id="of" onsubmit="return false">
+        <div><label for="o_q" data-i18n="f_q"></label><input id="o_q" type="search"></div>
+        <div><label for="o_t" data-i18n="op_type"></label><select id="o_t"></select></div>
+        <div><label for="o_l" data-i18n="f_loc"></label><input id="o_l" type="text"></div>
+        <div><label for="o_e" data-i18n="f_edu"></label><select id="o_e"></select></div>
+        <div><label for="o_x" data-i18n="f_exp"></label><select id="o_x"><option value="" data-i18n="exp_any"></option><option value="none" data-i18n="exp_none"></option><option value="some" data-i18n="exp_some"></option></select></div>
+        <label class="chk"><input type="checkbox" id="o_h" checked><span data-i18n="f_hide"></span></label>
+        <label class="chk"><input type="checkbox" id="o_s"><span data-i18n="f_saved"></span></label>
+      </form>
+      <p class="empty" id="o_m" role="status"></p>
+      <div class="opps-grid" id="o_list"></div>
+      <p style="font-size:.85rem;color:var(--mute);margin-top:14px" data-i18n="op_note"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong data-i18n="ft_t"></strong></p>
+    <p data-i18n="ft_c"></p>
+    <p data-i18n="ft_d"></p>
+    <p class="byline"><img class="foot-logo" src="images/logo.svg" alt="" width="26" height="26"><strong data-i18n="ft_by"></strong></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="firebase-config.js"></script>
+<script src="phase2.js"></script>
+<script src="motion.js" defer></script>
+<link rel="stylesheet" href="chatbot.css">
+<script src="chatbot.js" defer></script>
+</body>
+</html>
